@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTS Logika Matematika</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>UAS Logika Matematika</h1>
+
+    <label for="emasCheckbox">Jumlah emas:</label>
+    <input type="checkbox" id="emasCheckbox">
+    <input type="number" id="emasInput" disabled value="0" min="0">
+
+    <br><br>
+
+    <label for="haulInput">Lama Kepemilikan (haul):</label>
+    <input type="number" id="haulInput" min="0">
+
+    <br><br>
+
+    <div id="hasil"></div>
+
+    <p id="hukumLogika">Hukum logika pada perhitungan zakat diatas yaitu hukum konjungsi (AND), karena zakat wajib jika jumlah emas >=85 DAN haul >=1. Hukum ini juga melibatkan hukum implikasi, di mana jika kedua kondisi terpenuhi maka implikasi "wajib zakat" berlaku.</p>
+
+    <p id="argumenLogis"></p>
+<a href="panduan.html">Panduan</a><br>
+<a href="dalil.html">Dalil</a><br>
+<a href="tabelkebenaran.html">Tabel Kebenaran</a><br>
+<a href="algoritma.html">Algoritma</a><br>
+<a href="about.html">Tentang</a>
+    <script>
+        const emasCheckbox = document.getElementById('emasCheckbox');
+        const emasInput = document.getElementById('emasInput');
+        const haulInput = document.getElementById('haulInput');
+        const hasilDiv = document.getElementById('hasil');
+        const argumenP = document.getElementById('argumenLogis');
+
+        // Fungsi untuk update hasil dan argumen
+        function updateHasil() {
+            const emas = parseFloat(emasInput.value) || 0;
+            const haul = parseFloat(haulInput.value) || 0;
+
+            if (emas >= 85 && haul >= 1) {
+                hasilDiv.textContent = "Wajib Zakat";
+                hasilDiv.className = "wajib";
+                argumenP.textContent = `Saat ini Anda diwajibkan untuk mengeluarkan zakat karena Anda mempunyai simpanan ${emas} gram emas selama ${haul} tahun.`;
+            } else {
+                hasilDiv.textContent = "Tidak Wajib Zakat";
+                hasilDiv.className = "tidak";
+                if (emas < 85 && haul < 1) {
+                    argumenP.textContent = `Anda tidak wajib zakat karena jumlah emas Anda ${emas} gram (kurang dari 85 gram) dan lama kepemilikan ${haul} tahun (kurang dari 1 tahun).`;
+                } else if (emas < 85) {
+                    argumenP.textContent = `Anda tidak wajib zakat karena jumlah emas Anda ${emas} gram (kurang dari 85 gram), meskipun lama kepemilikan ${haul} tahun.`;
+                } else {
+                    argumenP.textContent = `Anda tidak wajib zakat karena lama kepemilikan ${haul} tahun (kurang dari 1 tahun), meskipun jumlah emas Anda ${emas} gram.`;
+                }
+            }
+        }
+
+        // Event listener untuk checkbox
+        emasCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                emasInput.disabled = false;
+                emasInput.value = "";
+            } else {
+                emasInput.disabled = true;
+                emasInput.value = "0";
+            }
+            updateHasil();
+        });
+
+        // Event listener untuk inputs
+        emasInput.addEventListener('input', updateHasil);
+        haulInput.addEventListener('input', updateHasil);
+
+        // Initial update
+        updateHasil();
+    </script>
+</body>
+</html>

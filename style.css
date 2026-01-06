@@ -1,0 +1,230 @@
+/* =========================
+   RESET & GLOBAL
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: linear-gradient(135deg, #eef2ff, #f8fafc);
+    color: #1f2937;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+/* =========================
+   CONTAINER UTAMA
+========================= */
+.container {
+    max-width: 950px;
+    margin: auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    animation: fadeIn 0.7s ease-in-out;
+}
+
+/* =========================
+   ANIMASI
+========================= */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   JUDUL
+========================= */
+h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #1e3a8a;
+}
+
+h2 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+    color: #2563eb;
+}
+
+h3 {
+    margin-top: 20px;
+    margin-bottom: 8px;
+    color: #1d4ed8;
+}
+
+/* =========================
+   PARAGRAF & LIST
+========================= */
+p {
+    margin-bottom: 14px;
+    text-align: justify;
+}
+
+ul, ol {
+    margin-left: 25px;
+    margin-bottom: 15px;
+}
+
+/* =========================
+   FORM INPUT
+========================= */
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input[type="number"] {
+    width: 220px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5f5;
+    font-size: 15px;
+    transition: all 0.3s;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+}
+
+input[type="checkbox"] {
+    transform: scale(1.2);
+    margin-right: 8px;
+}
+
+/* =========================
+   HASIL PERHITUNGAN
+========================= */
+#hasil {
+    margin-top: 25px;
+    padding: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.wajib {
+    background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+    color: #065f46;
+}
+
+.tidak {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #7f1d1d;
+}
+
+/* =========================
+   BOX INFORMASI
+========================= */
+.info-box {
+    background-color: #f1f5ff;
+    border-left: 6px solid #3b82f6;
+    padding: 18px;
+    margin: 25px 0;
+    border-radius: 8px;
+}
+
+/* =========================
+   TABEL (TABEL KEBENARAN)
+========================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+table th {
+    background-color: #2563eb;
+    color: white;
+    padding: 10px;
+}
+
+table td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+table tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+table tr:hover {
+    background-color: #e0e7ff;
+}
+
+/* =========================
+   NAVIGASI
+========================= */
+nav {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+nav a {
+    text-decoration: none;
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+nav a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(37,99,235,0.3);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    margin-top: 35px;
+    text-align: center;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 26px;
+    }
+
+    input[type="number"] {
+        width: 100%;
+    }
+
+    nav a {
+        width: 100%;
+        text-align: center;
+    }
+}
